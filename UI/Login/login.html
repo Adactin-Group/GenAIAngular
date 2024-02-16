@@ -1,0 +1,16 @@
+<div class="login-container">
+    <h2>Login</h2>
+    <form name="loginForm" ng-submit="loginCtrl.login()">
+      <div>
+        <label for="username">Username:</label>
+        <input type="text" id="username" ng-model="loginCtrl.username" required>
+      </div>
+      <div>
+        <label for="password">Password:</label>
+        <input type="password" id="password" ng-model="loginCtrl.password" required>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+    <div class="error" ng-show="loginCtrl.errorMessage">{{ loginCtrl.errorMessage }}</div>
+  </div>
+  
