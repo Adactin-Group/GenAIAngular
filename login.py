@@ -1,11 +1,11 @@
 import streamlit as st
-import bot4
+# import bot4
 
 
 # Define a function to simulate user authentication
 def authenticate(username, password):
     # For demonstration purposes, hardcoded username and password
-    if username == "user" and password == "password":
+    if username == "test" and password == "test":
         return True
     else:
         return False
@@ -13,7 +13,7 @@ def authenticate(username, password):
 # Define the login page
 def login():
     st.title("Login")
-
+    
     username = st.text_input("Username", key="username_input")
     password = st.text_input("Password", type="password", key="password_input")
 
@@ -27,15 +27,14 @@ def login():
 
 # Define the redirected page
 def redirected_page():
-    bot4.main()
+    st.switch_page("Pages/bot4.py") 
 
 # Main function to control the flow of the application
 def main():
     if not login():
         return
     else:
-        bot4.main()
-        st.stop()
+        redirected_page()
 
 
 if __name__ == "__main__":

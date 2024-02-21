@@ -1,40 +1,29 @@
-angular.module('loginApp', ['ngRoute'])
-  .config(function($routeProvider) {
-    $routeProvider
-      .when('/login', {
-        templateUrl: 'login.html',
-        controller: 'LoginController',
-        controllerAs: 'loginCtrl'
-      })
-      .when('/home', {
-        templateUrl: 'home.html',
-        controller: 'HomeController',
-        controllerAs: 'homeCtrl'
-      })
-      .otherwise({ redirectTo: '/login' });
-  })
-  .controller('LoginController', function($location) {
-    var vm = this;
-    
-    vm.login = function() {
-      // Perform login logic here (e.g., send request to server)
-      if (vm.username === 'user' && vm.password === 'password') {
-        // Successful login
-        $http.post('/run-bot-script') // Make HTTP request to run bot script
-        .then(function(response) {
-          // Handle success response
-          $location.path('/home'); // Redirect to home page
-        })
-        .catch(function(error) {
-          // Handle error
-          console.error('Error running bot script:', error);
-        });
-      } else {
-        // Failed login
-        vm.errorMessage = 'Invalid username or password';
-      }
+// app.js
+angular.module('myApp', [])
+.controller('LoginController', function($scope, $window) {
+    $scope.login = function() {
+        // Simulated login with hardcoded credentials (replace with your actual authentication logic)
+        if ($scope.username === 'test' && $scope.password === 'test') {
+            // Redirect to the Streamlit page upon successful login
+            $window.location.href = 'http://localhost:8501/bot4.py'; 
+            // startStreamlitServer();
+        } else {
+            alert('Invalid username or password');
+        }
     };
-  })
-  .controller('HomeController', function() {
-    // Your home controller logic here
-  });
+
+    function startStreamlitServer() {
+      $window.location.href ='http://localhost:8501/'
+          .then(function(response) {
+              console.log('Streamlit server started successfully:', response.data);
+          })
+          .catch(function(error) {
+              console.error('Error starting Streamlit server:', error);
+          });
+  }
+
+    $scope.cancel = function() {
+        $scope.username = '';
+        $scope.password = '';
+    };
+});
